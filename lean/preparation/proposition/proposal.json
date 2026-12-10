@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The generating series $A(x)\\in\\mathbb{Z}[[x]]$ has constant coefficient $A(0)=0$",
+      "id": "normalize-integer-series",
+      "lean_fragment": "  ∀ (A : PowerSeries ℤ),\n    PowerSeries.constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(x)=x+x^2+\\frac{2A(x)^3+A(x^3)}{3}.$$\n\nThe identity can equivalently be imposed over $\\mathbb{Z}[[x]]$ after multiplying both sides by $3$.",
+      "id": "cubic-substitution-equation",
+      "lean_fragment": "    3 • A = 3 • (PowerSeries.X + PowerSeries.X ^ 2) + 2 • A ^ 3 +\n      A.subst (PowerSeries.X ^ 3) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)=[x^n]A(x)$ be the coefficient of $x^n$ in the normalized generating series for OEIS A375439. Prove that for every positive integer $n$, the coefficient $a(n)$ is odd exactly when $n$ belongs to OEIS A038754.",
+      "id": "positive-coefficient-index",
+      "lean_fragment": "    ∀ n : ℕ, 1 ≤ n →\n      (Odd (PowerSeries.coeff n A) ↔ ∃ k : ℕ, n = 3 ^ k ∨ n = 2 * 3 ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad \\exists k\\in\\mathbb{Z}_{\\ge 0}\\ \\bigl(n=3^k\\ \\text{or}\\ n=2\\cdot 3^k\\bigr).$$",
+      "id": "odd-index-biconditional",
+      "lean_fragment": "      (Odd (PowerSeries.coeff n A) ↔ ∃ k : ℕ, n = 3 ^ k ∨ n = 2 * 3 ^ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1814c9d9d2f4f1dd9df4a8eae5df3a5859b6681a",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes both directions for every positive index of the normalized integer power series and makes the defining equality explicit without division.",
+      "credit": "Paul D. Hanna’s OEIS A375439 records the conjecture, with the entry dated 21 August 2024. TrureTuring supplies the later formal proof at the fixed cited revision.",
+      "motivation": "The conjecture identifies exactly which coefficients survive reduction modulo two in Hanna’s cubic-substitution series.",
+      "statement": "Let $a(n)=[x^n]A(x)$ be the coefficient of $x^n$ in the normalized generating series for OEIS A375439. Prove that for every positive integer $n$, the coefficient $a(n)$ is odd exactly when $n$ belongs to OEIS A038754. In other words, prove\n\n$$a(n)\\text{ is odd}\\quad\\Longleftrightarrow\\quad \\exists k\\in\\mathbb{Z}_{\\ge 0}\\ \\bigl(n=3^k\\ \\text{or}\\ n=2\\cdot 3^k\\bigr).$$",
+      "title": "Hanna’s parity conjecture for OEIS A375439"
+    },
+    "zh": {
+      "contribution": "Lean 目标用清分母后的方程给出归一化整数形式级数，并保留所有正下标上的充要条件。",
+      "credit": "Paul D. Hanna 的 OEIS A375439 记录原猜想，条目署于 2024 年 8 月 21 日。后续完整形式化解答归于固定提交的 TrureTuring。",
+      "motivation": "该猜想精确刻画 Hanna 的三次代入生成函数模二后哪些系数非零。",
+      "statement": "令 $a(n)=[x^n]A(x)$ 为 OEIS A375439 的归一化生成函数中 $x^n$ 的系数。证明对每个正整数 $n$，系数 $a(n)$ 为奇数当且仅当 $n$ 属于 OEIS A038754。也就是说，证明\n\n$$a(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad \\exists k\\in\\mathbb{Z}_{\\ge 0}\\ \\bigl(n=3^k\\ \\text{或}\\ n=2\\cdot 3^k\\bigr).$$",
+      "title": "Hanna 的 OEIS A375439 系数奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-114022-FB36-hanna-a375439-cubic-ternary-substitution-parity",
+  "review_scope": {
+    "boundary_cases": "Degree zero is fixed by normalization and excluded from the sequence index. The k = 0 cases are the first indices one and two.",
+    "correspondence": {
+      "conclusion": "The coefficient is odd if and only if the index has either specified form for a nonnegative integer exponent.",
+      "correspondence": "PowerSeries ℤ and constantCoeff implement the normalized series, subst (X ^ 3) gives composition with x cubed, and Odd (PowerSeries.coeff n A) matches parity with the two alternatives.",
+      "definitions": "A is a formal series with integer coefficients, a(n) is its degree-n coefficient, and A038754 is the union of powers of three and twice powers of three with nonnegative exponents.",
+      "hypotheses": "A has constant coefficient zero and satisfies the stated equation after clearing the denominator 3. The parity assertion is at indices n ≥ 1.",
+      "reviewer": "site-review-X_TQEg60cfkf-o_MDT9qNFXXM0yDP2aXITZa7KBlrtQ",
+      "scope": "The target covers the entire unbounded biconditional in COMMENTS. The table, asymptotic description, examples and cross-references contain no independently posed question.",
+      "source_statement": "OEIS A375439 COMMENTS records that a(n) is odd iff n belongs to A038754. NAME and EXAMPLE give the cubic substitution equation, and OFFSET starts at index one."
+    },
+    "dependencies": "The target imports Mathlib. The pinned proof uses generating_unique, PowerSeries.coeff_mk and hanna_conjecture from the cited formalization and Mathlib.",
+    "domains": "The coefficient ring is ℤ. The integer index n is positive, and the exponent k ranges over natural numbers including zero.",
+    "nonvacuity": "The fixed generating_equation provides a series satisfying both hypotheses, and generating_unique identifies every such series.",
+    "preparer": "site-publication-1814c9d9d2f4f1dd9df4a8eae5df3a5859b6681a",
+    "reviewer": "site-review-X_TQEg60cfkf-o_MDT9qNFXXM0yDP2aXITZa7KBlrtQ",
+    "source_sha256": "56141b9ffd8bab325c7c5c3aaf970cae88a70e6983344724ff6d9487eedaab69",
+    "target_digest": "d95541aa72525cf1d9d59b9c8a6669a7751a3f78fa01fd0e12777345f0dde926"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A375439, COMMENTS, the conjecture beginning “a(n) is odd iff n is in A038754”. NAME and EXAMPLE give the functional equation and OFFSET starts the sequence at index 1.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna’s A375439 records the parity conjecture. The fixed TrureTuring formalization proves it at every positive index and identifies the integer series by the zero constant coefficient and the defining equation.",
+    "revision": "1814c9d9d2f4f1dd9df4a8eae5df3a5859b6681a",
+    "sha256": "56141b9ffd8bab325c7c5c3aaf970cae88a70e6983344724ff6d9487eedaab69"
+  },
+  "source_digest": "56141b9ffd8bab325c7c5c3aaf970cae88a70e6983344724ff6d9487eedaab69",
+  "sources": {
+    "README.md": {
+      "sha256": "56141b9ffd8bab325c7c5c3aaf970cae88a70e6983344724ff6d9487eedaab69"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A : PowerSeries ℤ),\n    PowerSeries.constantCoeff A = 0 →\n    3 • A = 3 • (PowerSeries.X + PowerSeries.X ^ 2) + 2 • A ^ 3 +\n      A.subst (PowerSeries.X ^ 3) →\n    ∀ n : ℕ, 1 ≤ n →\n      (Odd (PowerSeries.coeff n A) ↔ ∃ k : ℕ, n = 3 ^ k ∨ n = 2 * 3 ^ k)\n",
+    "state": "preparing",
+    "target_digest": "d95541aa72525cf1d9d59b9c8a6669a7751a3f78fa01fd0e12777345f0dde926"
+  },
+  "target_id": "proposition"
+}
