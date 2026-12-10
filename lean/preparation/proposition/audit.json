@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero enters as the normalization of A. The subsequent quantifier starts at index one, as required by OFFSET 1,4.",
+      "clause": "normalize-integer-series",
+      "conclusion": "Every series meeting this normalization and the defining equation is subject to the same coefficient-parity assertion at each positive index.",
+      "definitions": "PowerSeries ℤ is the ring of formal series with integer coefficients, and PowerSeries.constantCoeff A is its degree-zero coefficient A(0).",
+      "dependencies": "The basic series and constant coefficient come from Mathlib. Upstream generating_equation and generating_unique establish existence and uniqueness for the identical hypotheses.",
+      "hypotheses": "The explicit equality PowerSeries.constantCoeff A = 0 matches the normalized series in the frozen text and the zero constant term of the OEIS EXAMPLE expansion.",
+      "nonvacuity": "The fixed upstream generating_equation exhibits generatingSeries with constant coefficient zero and the defining equation, so the hypotheses have a witness.",
+      "quantifiers": "The outer binder ranges over all integer formal power series A. The two hypotheses select the normalized generating series through uniqueness.",
+      "scope_and_credit": "Normalization describes the series in Paul D. Hanna’s OEIS entry. TrureTuring formalizes the normalized integer series and its uniqueness as supporting results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The substitution argument X ^ 3 has zero constant term and is admissible for formal composition. Both sides have zero constant coefficient for normalized A.",
+      "clause": "cubic-substitution-equation",
+      "conclusion": "The equality is imposed as a hypothesis on A. The resulting theorem gives the full parity equivalence for every positive coefficient index.",
+      "definitions": "PowerSeries.X represents x. The power A ^ 3 is the series cube and A.subst (PowerSeries.X ^ 3) is substitution of x cubed into A.",
+      "dependencies": "Mathlib gives formal powers and substitution. Integer coefficients embed in rational coefficients, so clearing the factor 3 preserves the equation coefficientwise.",
+      "hypotheses": "NAME and EXAMPLE both state A(x)=x+x^2+(2A(x)^3+A(x^3))/3. Clearing the denominator gives exactly the Lean equality using natural scalar multiplication.",
+      "nonvacuity": "The upstream generating_equation realizes the exact cleared equation together with normalization. Its integral coefficients also witness exact division in the defining identity.",
+      "quantifiers": "The displayed identity is an equality of formal series for the quantified A and imposes the coefficient identity at every degree simultaneously.",
+      "scope_and_credit": "The cubic substitution equation is Hanna’s defining rule in NAME and EXAMPLE. The fixed TrureTuring declarations handle the same equation over the integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "OFFSET starts at one, so n = 1 is included and n = 0 is outside the sequence index range. The leading x and x squared terms in EXAMPLE give the first two coefficients.",
+      "clause": "positive-coefficient-index",
+      "conclusion": "Odd tests exactly the degree-n integer coefficient, and its truth value is related by a biconditional to membership in the stated index set.",
+      "definitions": "The ordinary generating series uses a(n) = [x^n]A(x). PowerSeries.coeff n A is the corresponding integer coefficient in the frozen target.",
+      "dependencies": "Mathlib supplies coefficient extraction and integer Odd. The fixed generatingSeries is mk a and PowerSeries.coeff_mk identifies its coefficients with the upstream a.",
+      "hypotheses": "For a fixed A the earlier normalization and equation remain in force, and the only explicit additional premise for the index is 1 ≤ n.",
+      "nonvacuity": "The normalized series exists by the fixed generating_equation and indices one and two each meet the natural-number positivity premise.",
+      "quantifiers": "The binder ∀ n : ℕ, 1 ≤ n ranges over every positive integer index of the stated sequence and places no finite bound on n.",
+      "scope_and_credit": "Hanna’s OFFSET and EXAMPLE determine the indexing and coefficient convention. TrureTuring proves the identified assertion for all positive indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The permitted witness k = 0 gives n = 1 in the first branch and n = 2 in the second. Both agree with the first two coefficients in EXAMPLE.",
+      "clause": "odd-index-biconditional",
+      "conclusion": "Lean’s ↔ preserves both the odd-to-index-family and index-family-to-odd directions of the COMMENTS conjecture.",
+      "definitions": "Odd means the integer coefficient has odd parity. The disjunction enumerates powers of three and twice powers of three with the same exponent domain.",
+      "dependencies": "The definitions need only Mathlib. The proof citation uses generating_unique and coeff_mk to apply the fixed hanna_conjecture with the same n and positivity premise.",
+      "hypotheses": "There are no extra divisibility or size assumptions on n apart from 1 ≤ n, and A still satisfies both of the stated series hypotheses.",
+      "nonvacuity": "The two families contain positive indices starting at one and two, and the normalized series in generating_equation realizes the series hypotheses.",
+      "quantifiers": "For each positive n, the witness k ranges over natural numbers, matching the nonnegative exponent in the displayed statement and A038754 index description.",
+      "scope_and_credit": "Paul D. Hanna’s OEIS COMMENTS records one full conjecture. The fixed TrureTuring theorem gives a positive proof of both directions, and A038754 designates only the index set.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fd292e2b90313e2c5b41e4f89f2e5fe120648b4639dc61d7c11067467943ef9c",
+  "repository": "lean4human/L4H-20261210-114022-FB36-hanna-a375439-cubic-ternary-substitution-parity",
+  "reviewer_operation": "site-review-X_TQEg60cfkf-o_MDT9qNFXXM0yDP2aXITZa7KBlrtQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "In the archived OEIS A375439, the sole conjecture appears in COMMENTS at line 200. NAME at line 131 and EXAMPLE at lines 254–259 fix the same normalized generating series, and OFFSET at lines 181–184 fixes the positive index range. Read the two index families and the two directions together as the one biconditional. The table, asymptotic description, expansions, numerical values, program and cross-references add no separately posed proof obligation. The four anchored clauses cover the normalization, defining equation, positive-index coefficient and full equivalence.",
+  "source_digest": "56141b9ffd8bab325c7c5c3aaf970cae88a70e6983344724ff6d9487eedaab69",
+  "target_id": "proposition"
+}

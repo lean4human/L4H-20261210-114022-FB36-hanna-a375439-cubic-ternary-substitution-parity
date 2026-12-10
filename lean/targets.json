@@ -24,6 +24,30 @@
           "value": "该猜想完整刻画生成函数模 2 后的非零系数下标。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero is fixed by normalization and excluded from the sequence index. The k = 0 cases are the first indices one and two.",
+        "correspondence": {
+          "conclusion": "The coefficient is odd if and only if the index has either specified form for a nonnegative integer exponent.",
+          "correspondence": "PowerSeries ℤ and constantCoeff implement the normalized series, subst (X ^ 3) gives composition with x cubed, and Odd (PowerSeries.coeff n A) matches parity with the two alternatives.",
+          "definitions": "A is a formal series with integer coefficients, a(n) is its degree-n coefficient, and A038754 is the union of powers of three and twice powers of three with nonnegative exponents.",
+          "hypotheses": "A has constant coefficient zero and satisfies the stated equation after clearing the denominator 3. The parity assertion is at indices n ≥ 1.",
+          "reviewer": "site-review-X_TQEg60cfkf-o_MDT9qNFXXM0yDP2aXITZa7KBlrtQ",
+          "scope": "The target covers the entire unbounded biconditional in COMMENTS. The table, asymptotic description, examples and cross-references contain no independently posed question.",
+          "source_statement": "OEIS A375439 COMMENTS records that a(n) is odd iff n belongs to A038754. NAME and EXAMPLE give the cubic substitution equation, and OFFSET starts at index one."
+        },
+        "dependencies": "The target imports Mathlib. The pinned proof uses generating_unique, PowerSeries.coeff_mk and hanna_conjecture from the cited formalization and Mathlib.",
+        "domains": "The coefficient ring is ℤ. The integer index n is positive, and the exponent k ranges over natural numbers including zero.",
+        "evidence": {
+          "audit_sha256": "566ab1aa4471acad96396868a467c9e7beea1bb2f38984392da901fdc5a3dd41",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fd292e2b90313e2c5b41e4f89f2e5fe120648b4639dc61d7c11067467943ef9c"
+        },
+        "nonvacuity": "The fixed generating_equation provides a series satisfying both hypotheses, and generating_unique identifies every such series.",
+        "preparer": "site-publication-1814c9d9d2f4f1dd9df4a8eae5df3a5859b6681a",
+        "reviewer": "site-review-X_TQEg60cfkf-o_MDT9qNFXXM0yDP2aXITZa7KBlrtQ",
+        "source_sha256": "56141b9ffd8bab325c7c5c3aaf970cae88a70e6983344724ff6d9487eedaab69",
+        "target_digest": "d95541aa72525cf1d9d59b9c8a6669a7751a3f78fa01fd0e12777345f0dde926"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "1814c9d9d2f4f1dd9df4a8eae5df3a5859b6681a",
         "sha256": "56141b9ffd8bab325c7c5c3aaf970cae88a70e6983344724ff6d9487eedaab69"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d95541aa72525cf1d9d59b9c8a6669a7751a3f78fa01fd0e12777345f0dde926"
     }
   }
